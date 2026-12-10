@@ -1,0 +1,23 @@
+YİĞİT ŞEHİR SÜRÜŞÜ 3D — 1.4.1 HESAP SİSTEMİ YAMA DOSYALARI
+
+Bu ZIP, mevcut GitHub/Render deposuna birleştirilmek üzere yalnızca değişen/eklenen dosyaları içerir:
+- index.html
+- server.js
+- package.json
+
+ÖNEMLİ: ZIP'i mevcut deponun tamamının yerine koymayın. Depodaki diğer varlıkları (özellikle Bugatti GLB, modeller, sesler ve diğer dosyalar) silmeyin. Bu üç dosyayı mevcut depo kökünde karşılık gelen dosyalarla değiştirin.
+
+Render kurulumu:
+1. Render'da mevcut web service'in bağlı olduğu PostgreSQL veritabanını oluşturun veya mevcut veritabanını seçin.
+2. Web Service > Environment bölümünde DATABASE_URL değişkenini PostgreSQL'in Internal Database URL değeriyle ekleyin.
+3. Build Command: npm install
+4. Start Command: npm start
+5. Deploy edin.
+
+Hesap sistemi veritabanı tablolarını ilk API isteğinde otomatik oluşturur.
+Kullanıcı adı: 3-20 karakter; harf, rakam ve alt çizgi.
+Şifre: en az 8 karakter.
+Kullanıcı adları büyük/küçük harf duyarsız benzersizdir.
+Şifreler bcrypt ile hashlenir. Oturum anahtarları veritabanında hashlenir.
+
+Not: Bu yama mevcut Socket.IO oda, yarış, konum senkronizasyonu ve ortak bölge geçişi event kodlarını değiştirmemiştir. Hesap giriş ekranı oyun arayüzünün üzerinde açılır; geçerli oturum doğrulanınca kaldırılır.

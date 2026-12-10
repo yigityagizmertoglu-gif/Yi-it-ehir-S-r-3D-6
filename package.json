@@ -1,0 +1,19 @@
+{
+  "name": "yigit-sehir-surusu-3d",
+  "version": "1.4.1",
+  "private": true,
+  "description": "Yiğit Şehir Sürüşü 3D - Render server dependencies",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "pg": "^8.13.1",
+    "bcryptjs": "^2.4.3"
+  }
+}
