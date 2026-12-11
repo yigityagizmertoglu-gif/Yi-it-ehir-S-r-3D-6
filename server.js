@@ -268,7 +268,8 @@ io.on('connection', socket => {
         y: 0.55,
         z: 0,
         rot: 0,
-        vehicle: 'Standart'
+        vehicle: 'Standart',
+        name: 'Oyuncu'
       }]
     ]));
 
@@ -308,7 +309,8 @@ io.on('connection', socket => {
       y: 0.55,
       z: 0,
       rot: 0,
-      vehicle: 'Standart'
+      vehicle: 'Standart',
+      name: 'Oyuncu'
     };
 
     room.set(socket.id, player);
@@ -450,6 +452,33 @@ io.on('connection', socket => {
     if (request.check) request.check();
   });
 
+  // Sosyal profil: ad yalnızca güvenli metin olarak tutulur.
+  socket.on('profile-update', data => {
+    const code = socket.data.room;
+    const room = code && rooms.get(code);
+    const player = room && room.get(socket.id);
+    if (!player) return;
+    const name = String(data?.name || 'Oyuncu').replace(/[<>\\]/g, '').trim().slice(0, 18) || 'Oyuncu';
+    player.name = name;
+    io.to(code).emit('profile-update', { id: socket.id, name });
+    socket.to(code).emit('state', player);
+  });
+
+  // Oda sohbeti: oda üyeleriyle sınırlı, kısa ve hız sınırlandırmalı.
+  socket.data.lastChatAt = 0;
+  socket.on('room-chat', data => {
+    const code = socket.data.room;
+    const room = code && rooms.get(code);
+    const player = room && room.get(socket.id);
+    if (!player) return;
+    const now = Date.now();
+    if (now - socket.data.lastChatAt < 700) return;
+    socket.data.lastChatAt = now;
+    const message = String(data?.message || '').replace(/[<>]/g, '').trim().slice(0, 180);
+    if (!message) return;
+    io.to(code).emit('room-chat', { id: socket.id, name: player.name || 'Oyuncu', message, at: now });
+  });
+
   // Araç hareket bilgileri
   socket.on('drive-state', state => {
     const code = socket.data.room;
@@ -474,6 +503,9 @@ io.on('connection', socket => {
 
     if (typeof state?.vehicle === 'string') {
       player.vehicle = state.vehicle.slice(0, 40);
+    }
+    if (typeof state?.name === 'string') {
+      player.name = state.name.replace(/[<>\\]/g, '').trim().slice(0, 18) || 'Oyuncu';
     }
 
     socket.to(code).emit('state', player);

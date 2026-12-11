@@ -1,8 +1,8 @@
 {
   "name": "yigit-sehir-surusu-3d",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "private": true,
-  "description": "Yiğit Şehir Sürüşü 3D - Render server dependencies",
+  "description": "Yiğit Şehir Sürüşü 3D 1.5.0 - Sosyal Şehir Güncellemesi",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
